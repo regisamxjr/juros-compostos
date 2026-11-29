@@ -11,7 +11,7 @@ export default async (req: Request, _context: Context) => {
   }
 
   if (req.method !== 'GET') {
-    return json(405, { error: 'Método não permitido' })
+    return json(405, { error: 'Method not allowed' })
   }
 
   try {
@@ -46,7 +46,7 @@ export default async (req: Request, _context: Context) => {
     const err = error as FrankfurterError
     console.error('[api/currencies]', err)
     return json(err.status && err.status < 500 ? err.status : 502, {
-      error: err.message || 'Erro interno ao consultar câmbio',
+      error: err.message || 'Internal error fetching currencies',
     })
   }
 }

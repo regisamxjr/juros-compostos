@@ -61,13 +61,13 @@ export default function Tabela({ capital, taxa, tempo, unidadeTempo, aporteMensa
                 <thead>
                     <tr className="bg-gray-100">
                         <th className="border border-gray-300 px-4 py-2 text-left">
-                            {unidadeTempo === 'anos' ? 'Ano' : 'Mês'}
+                            {unidadeTempo === 'anos' ? 'Year' : 'Month'}
                         </th>
-                        <th className="border border-gray-300 px-4 py-2 text-right">Capital Inicial</th>
+                        <th className="border border-gray-300 px-4 py-2 text-right">Starting Capital</th>
                         <th className="border border-gray-300 px-4 py-2 text-right">
-                            Aporte {unidadeTempo === 'anos' ? 'Anual' : 'Mensal'}
+                            {unidadeTempo === 'anos' ? 'Annual' : 'Monthly'} Contribution
                         </th>
-                        <th className="border border-gray-300 px-4 py-2 text-right">Juros</th>
+                        <th className="border border-gray-300 px-4 py-2 text-right">Interest</th>
                         <th className="border border-gray-300 px-4 py-2 text-right">Total</th>
                     </tr>
                 </thead>
@@ -78,16 +78,16 @@ export default function Tabela({ capital, taxa, tempo, unidadeTempo, aporteMensa
                                 {linha.periodo}
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-right">
-                                R$ {linha.capitalInicial.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                R$ {linha.capitalInicial.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-right">
-                                R$ {linha.aporte.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                R$ {linha.aporte.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-right">
-                                R$ {linha.juros.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                R$ {linha.juros.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </td>
                             <td className="border border-gray-300 px-4 py-2 text-right font-semibold">
-                                R$ {linha.total.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                R$ {linha.total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </td>
                         </tr>
                     ))}

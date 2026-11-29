@@ -3,7 +3,7 @@ export default function Header() {
         <header className="bg-[#0b2545] text-white shadow-lg">
             <div className="container mx-auto px-4 py-4">
                 <div className="flex items-center gap-3">
-                    {/* Ícone de moeda */}
+                    {/* Currency icon */}
                     <svg 
                         xmlns="http://www.w3.org/2000/svg" 
                         viewBox="0 0 24 24" 
