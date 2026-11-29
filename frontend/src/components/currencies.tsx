@@ -247,11 +247,6 @@ export default function Currencies() {
     return amount * rate.rate
   }, [amount, rate, rateMatchesPair])
 
-  const inverseRate = useMemo(() => {
-    if (!rateMatchesPair || !rate || rate.rate === 0) return null
-    return 1 / rate.rate
-  }, [rate, rateMatchesPair])
-
   const handleAmountChange = (e: ChangeEvent<HTMLInputElement>) => {
     setAmountMasked(applyCurrencyMask(e.target.value))
   }
@@ -261,18 +256,6 @@ export default function Currencies() {
       <div className="mx-auto w-full max-w-xl space-y-4">
         <div>
           <h3 className="text-2xl font-bold text-[#134074]">Convert</h3>
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-500">
-            <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-600">
-              ↑
-            </span>
-            {rateMatchesPair && rate ? (
-              <>Updated: {formatUpdatedAt(rate.date)}</>
-            ) : loadingRate ? (
-              <>Updating rate...</>
-            ) : (
-              <>Waiting for rate</>
-            )}
-          </p>
         </div>
 
         <CurrencyTrends />
@@ -325,7 +308,18 @@ export default function Currencies() {
               />
             </section>
 
-            <div className="relative z-10 -my-1 flex justify-center">
+            <div className="relative z-10 -my-1 flex flex-col items-center gap-2">
+              {rateError ? (
+                <p className="max-w-[90%] text-center text-xs text-red-600">{rateError}</p>
+              ) : rateMatchesPair && rate && baseCurrency && quoteCurrency ? (
+                <p className="max-w-[90%] text-center text-xs leading-relaxed text-[#134074]">
+                  1 {baseCurrency.iso_code} ({baseCurrency.name}) = {formatRate(rate.rate)}{' '}
+                  {quoteCurrency.iso_code} ({quoteCurrency.name})
+                </p>
+              ) : loadingRate ? (
+                <p className="text-center text-xs text-gray-500">Updating rate...</p>
+              ) : null}
+
               <button
                 type="button"
                 onClick={swap}
@@ -367,15 +361,18 @@ export default function Currencies() {
                 onRemove={removeFavorite}
               />
 
-              {rateError ? (
-                <p className="mt-4 text-sm text-red-600">{rateError}</p>
-              ) : rateMatchesPair && rate && inverseRate !== null ? (
-                <p className="mt-4 text-xs leading-relaxed text-gray-500">
-                  1 {rate.base} = {formatRate(rate.rate)} {rate.quote}
-                  {' — '}
-                  1 {rate.quote} = {formatRate(inverseRate)} {rate.base}
-                </p>
-              ) : null}
+              <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-gray-500">
+                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-600">
+                  ↑
+                </span>
+                {rateMatchesPair && rate ? (
+                  <>Updated: {formatUpdatedAt(rate.date)}</>
+                ) : loadingRate ? (
+                  <>Updating rate...</>
+                ) : (
+                  <>Waiting for rate</>
+                )}
+              </p>
             </section>
           </div>
         )}
