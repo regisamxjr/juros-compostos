@@ -1,5 +1,6 @@
 import { useMemo, useState, type ChangeEvent } from 'react'
 import { useCurrencyConverter } from '../hooks/useCurrencyConverter'
+import { useFavoriteCurrencies } from '../hooks/useFavoriteCurrencies'
 import { applyCurrencyMask, parseCurrency } from '../utils/utils'
 import type { Currency } from '../services/currencies'
 
@@ -74,46 +75,136 @@ function CurrencySide({
   currency,
   currencies,
   onChange,
+  isFavorite,
+  onToggleFavorite,
 }: {
   id: string
   currency: Currency | undefined
   currencies: Currency[]
   onChange: (code: string) => void
+  isFavorite: boolean
+  onToggleFavorite: () => void
 }) {
   return (
-    <label className="relative flex min-w-0 flex-1 items-center gap-3 cursor-pointer">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xl">
-        {currency ? flagEmoji(currency.iso_code) : '💱'}
-      </span>
-      <span className="min-w-0">
-        <span className="flex items-center gap-1 text-base font-bold text-[#0b2545]">
-          {currency?.iso_code ?? '—'}
-          <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 text-[#8da9c4]" aria-hidden>
+    <div className="flex min-w-0 flex-1 items-center gap-2">
+      <label className="relative flex min-w-0 flex-1 items-center gap-3 cursor-pointer">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xl">
+          {currency ? flagEmoji(currency.iso_code) : '💱'}
+        </span>
+        <span className="min-w-0">
+          <span className="flex items-center gap-1 text-base font-bold text-[#0b2545]">
+            {currency?.iso_code ?? '—'}
+            <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 text-[#8da9c4]" aria-hidden>
+              <path
+                fillRule="evenodd"
+                d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                clipRule="evenodd"
+              />
+            </svg>
+          </span>
+          <span className="block truncate text-sm text-gray-500">
+            {currency?.name ?? 'Selecionar'}
+          </span>
+        </span>
+        <select
+          id={id}
+          value={currency?.iso_code ?? ''}
+          onChange={(e) => onChange(e.target.value)}
+          className="absolute inset-0 cursor-pointer opacity-0"
+          aria-label="Selecionar moeda"
+        >
+          {currencies.map((item) => (
+            <option key={item.iso_code} value={item.iso_code}>
+              {item.iso_code} — {item.name}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      {currency ? (
+        <button
+          type="button"
+          onClick={onToggleFavorite}
+          aria-label={isFavorite ? `Remover ${currency.iso_code} dos atalhos` : `Salvar ${currency.iso_code} nos atalhos`}
+          aria-pressed={isFavorite}
+          title={isFavorite ? 'Remover dos atalhos' : 'Salvar nos atalhos'}
+          className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition ${
+            isFavorite
+              ? 'bg-[#f97316]/15 text-[#f97316]'
+              : 'bg-gray-100 text-[#8da9c4] hover:text-[#134074]'
+          }`}
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5" fill={isFavorite ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" aria-hidden>
             <path
-              fillRule="evenodd"
-              d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
-              clipRule="evenodd"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27z"
             />
           </svg>
-        </span>
-        <span className="block truncate text-sm text-gray-500">
-          {currency?.name ?? 'Selecionar'}
-        </span>
-      </span>
-      <select
-        id={id}
-        value={currency?.iso_code ?? ''}
-        onChange={(e) => onChange(e.target.value)}
-        className="absolute inset-0 cursor-pointer opacity-0"
-        aria-label="Selecionar moeda"
-      >
-        {currencies.map((item) => (
-          <option key={item.iso_code} value={item.iso_code}>
-            {item.iso_code} — {item.name}
-          </option>
-        ))}
-      </select>
-    </label>
+        </button>
+      ) : null}
+    </div>
+  )
+}
+
+function FavoriteShortcuts({
+  favorites,
+  currencies,
+  selectedCode,
+  onSelect,
+  onRemove,
+}: {
+  favorites: string[]
+  currencies: Currency[]
+  selectedCode: string
+  onSelect: (code: string) => void
+  onRemove: (code: string) => void
+}) {
+  const available = useMemo(() => {
+    const byCode = new Map(currencies.map((c) => [c.iso_code, c]))
+    return favorites
+      .map((code) => byCode.get(code))
+      .filter((c): c is Currency => Boolean(c))
+  }, [currencies, favorites])
+
+  if (available.length === 0) return null
+
+  return (
+    <div className="mt-3 flex flex-wrap items-center gap-2">
+      <span className="text-xs font-medium text-gray-500">Atalhos:</span>
+      {available.map((item) => {
+        const active = item.iso_code === selectedCode
+        return (
+          <div key={item.iso_code} className="inline-flex items-center">
+            <button
+              type="button"
+              onClick={() => onSelect(item.iso_code)}
+              aria-pressed={active}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-l-full border px-2.5 py-1 text-xs font-semibold transition ${
+                active
+                  ? 'border-[#134074] bg-[#134074] text-white'
+                  : 'border-gray-200 bg-white text-[#0b2545] hover:border-[#8da9c4]'
+              }`}
+            >
+              <span aria-hidden>{flagEmoji(item.iso_code)}</span>
+              {item.iso_code}
+            </button>
+            <button
+              type="button"
+              onClick={() => onRemove(item.iso_code)}
+              aria-label={`Remover atalho ${item.iso_code}`}
+              className={`inline-flex h-[26px] w-6 cursor-pointer items-center justify-center rounded-r-full border border-l-0 text-[11px] transition ${
+                active
+                  ? 'border-[#134074] bg-[#0b2545] text-white/80 hover:text-white'
+                  : 'border-gray-200 bg-white text-gray-400 hover:text-red-500'
+              }`}
+            >
+              ×
+            </button>
+          </div>
+        )
+      })}
+    </div>
   )
 }
 
@@ -132,6 +223,8 @@ export default function Currencies() {
     swap,
     reloadCurrencies,
   } = useCurrencyConverter('USD', 'BRL')
+
+  const { favorites, isFavorite, toggleFavorite, removeFavorite } = useFavoriteCurrencies()
 
   const [amountMasked, setAmountMasked] = useState('100,00')
 
@@ -206,6 +299,8 @@ export default function Currencies() {
                   currency={baseCurrency}
                   currencies={currencies}
                   onChange={setBase}
+                  isFavorite={isFavorite(base)}
+                  onToggleFavorite={() => toggleFavorite(base)}
                 />
                 <input
                   id="currency-amount"
@@ -218,6 +313,13 @@ export default function Currencies() {
                   aria-label="Valor a converter"
                 />
               </div>
+              <FavoriteShortcuts
+                favorites={favorites}
+                currencies={currencies}
+                selectedCode={base}
+                onSelect={setBase}
+                onRemove={removeFavorite}
+              />
             </section>
 
             <div className="relative z-10 -my-1 flex justify-center">
@@ -241,6 +343,8 @@ export default function Currencies() {
                   currency={quoteCurrency}
                   currencies={currencies}
                   onChange={setQuote}
+                  isFavorite={isFavorite(quote)}
+                  onToggleFavorite={() => toggleFavorite(quote)}
                 />
                 <div className="w-[42%] min-w-[7.5rem] text-right">
                   {loadingRate && converted === null ? (
@@ -252,6 +356,13 @@ export default function Currencies() {
                   )}
                 </div>
               </div>
+              <FavoriteShortcuts
+                favorites={favorites}
+                currencies={currencies}
+                selectedCode={quote}
+                onSelect={setQuote}
+                onRemove={removeFavorite}
+              />
 
               {rateError ? (
                 <p className="mt-4 text-sm text-red-600">{rateError}</p>
@@ -268,6 +379,7 @@ export default function Currencies() {
 
         <p className="text-center text-xs text-gray-500">
           Taxas de referência (Frankfurter), não cotações financeiras em tempo real.
+          Use a estrela para salvar moedas nos atalhos.
         </p>
       </div>
     </div>
