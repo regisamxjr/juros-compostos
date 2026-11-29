@@ -38,11 +38,23 @@ export async function fetchCurrencies() {
   return data
 }
 
-export async function fetchRates(base: string, quotes: string | string[]) {
+export async function fetchRates(
+  base: string,
+  quotes: string | string[],
+  options?: {
+    from?: string
+    to?: string
+    group?: 'week' | 'month'
+  }
+) {
   const params = new URLSearchParams({
     base,
     quotes: Array.isArray(quotes) ? quotes.join(',') : quotes,
   })
+
+  if (options?.from) params.set('from', options.from)
+  if (options?.to) params.set('to', options.to)
+  if (options?.group) params.set('group', options.group)
 
   const response = await fetch(`${FRANKFURTER_BASE}/rates?${params}`, {
     headers: { Accept: 'application/json' },

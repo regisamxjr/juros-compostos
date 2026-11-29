@@ -27,6 +27,16 @@ interface RatesResponse {
   rates: RateQuote[]
 }
 
+interface HistoryResponse {
+  source: string
+  cached: boolean
+  base: string
+  months: number
+  from: string
+  to: string
+  rates: RateQuote[]
+}
+
 async function parseError(response: Response): Promise<string> {
   try {
     const data = await response.json()
@@ -72,4 +82,31 @@ export async function getRates(
 
   const data = (await response.json()) as RatesResponse
   return data.rates ?? []
+}
+
+export async function getRateHistory(
+  options: {
+    base?: string
+    quotes?: string | string[]
+    months?: number
+  } = {},
+  signal?: AbortSignal
+): Promise<HistoryResponse> {
+  const quotesParam = Array.isArray(options.quotes)
+    ? options.quotes.join(',')
+    : options.quotes || 'USD,EUR,SEK'
+
+  const params = new URLSearchParams({
+    base: options.base || 'BRL',
+    quotes: quotesParam,
+    months: String(options.months ?? 6),
+  })
+
+  const response = await fetch(`/api/history?${params}`, { signal })
+
+  if (!response.ok) {
+    throw new Error(await parseError(response))
+  }
+
+  return (await response.json()) as HistoryResponse
 }

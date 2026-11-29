@@ -3,6 +3,7 @@ import { useCurrencyConverter } from '../hooks/useCurrencyConverter'
 import { useFavoriteCurrencies } from '../hooks/useFavoriteCurrencies'
 import { applyCurrencyMask, parseCurrency } from '../utils/utils'
 import type { Currency } from '../services/currencies'
+import CurrencyTrends from './currency-trends'
 
 const COUNTRY_BY_CURRENCY: Record<string, string> = {
   USD: 'US',
@@ -273,6 +274,8 @@ export default function Currencies() {
             )}
           </p>
         </div>
+
+        <CurrencyTrends />
 
         {loadingCurrencies ? (
           <div className="rounded-2xl bg-gray-50 p-8 text-center text-[#134074] shadow-sm">

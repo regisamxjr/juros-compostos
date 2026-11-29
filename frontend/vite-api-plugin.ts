@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
 import currencies from './netlify/functions/currencies'
+import history from './netlify/functions/history'
 import rates from './netlify/functions/rates'
 
 type Handler = (req: Request) => Promise<Response>
@@ -54,6 +55,10 @@ export function localCurrencyApi(): Plugin {
           }
           if (url.startsWith('/api/rates')) {
             await pipeToNode(req, res, rates as Handler)
+            return
+          }
+          if (url.startsWith('/api/history')) {
+            await pipeToNode(req, res, history as Handler)
             return
           }
         } catch (error) {
