@@ -88,7 +88,7 @@ async function maybeNotifyBrowser(message: string, signature: string) {
   if (alreadyNotifiedToday(signature)) return
 
   try {
-    new Notification('Planinvest — EUR drop alert', {
+    new Notification('Planinvest — Real up vs euro', {
       body: message,
       tag: 'planinvest-eur-drop',
     })
@@ -209,7 +209,7 @@ export function useEurDropAlert() {
         })
 
         if (triggered && prefs.browserNotifications) {
-          const message = `EUR fell ${Math.abs(changePct).toFixed(1)}% vs BRL (week over week). Now R$ ${latest.value.toFixed(4)}.`
+          const message = `Euro fell ${Math.abs(changePct).toFixed(1)}% vs the real (BRL appreciated). Now R$ ${latest.value.toFixed(4)} per EUR.`
           const signature = `${latest.date}:${changePct.toFixed(2)}`
           void maybeNotifyBrowser(message, signature)
         }

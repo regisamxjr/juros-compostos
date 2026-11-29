@@ -3,7 +3,6 @@ import { useCurrencyConverter } from '../hooks/useCurrencyConverter'
 import { useFavoriteCurrencies } from '../hooks/useFavoriteCurrencies'
 import { applyCurrencyMask, parseCurrency } from '../utils/utils'
 import type { Currency } from '../services/currencies'
-import EurDropAlert from './eur-drop-alert'
 
 const COUNTRY_BY_CURRENCY: Record<string, string> = {
   USD: 'US',
@@ -83,14 +82,14 @@ function CurrencySide({
   onChange: (code: string) => void
 }) {
   return (
-    <label className="relative flex min-w-0 flex-1 cursor-pointer items-center gap-3">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 text-xl">
+    <label className="relative flex min-w-0 flex-1 cursor-pointer items-center gap-4">
+      <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gray-100 text-2xl">
         {currency ? flagEmoji(currency.iso_code) : '💱'}
       </span>
       <span className="min-w-0">
-        <span className="flex items-center gap-1 text-base font-bold text-[#0b2545]">
+        <span className="flex items-center gap-1.5 text-xl font-bold text-[#0b2545]">
           {currency?.iso_code ?? '—'}
-          <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4 text-[#8da9c4]" aria-hidden>
+          <svg viewBox="0 0 20 20" fill="currentColor" className="h-5 w-5 text-[#8da9c4]" aria-hidden>
             <path
               fillRule="evenodd"
               d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
@@ -98,7 +97,7 @@ function CurrencySide({
             />
           </svg>
         </span>
-        <span className="block truncate text-sm text-gray-500">
+        <span className="block truncate text-base text-gray-500">
           {currency?.name ?? 'Select'}
         </span>
       </span>
@@ -224,12 +223,10 @@ export default function Currencies() {
 
   return (
     <div className="bg-gray-100 p-5 md:p-8">
-      <div className="mx-auto w-full max-w-xl space-y-4">
+      <div className="mx-auto w-full max-w-2xl space-y-5">
         <div>
           <h3 className="text-2xl font-bold text-[#134074]">Convert</h3>
         </div>
-
-        <EurDropAlert />
 
         {loadingCurrencies ? (
           <div className="rounded-2xl bg-gray-50 p-8 text-center text-[#134074] shadow-sm">
@@ -247,10 +244,10 @@ export default function Currencies() {
             </button>
           </div>
         ) : (
-          <div className="relative space-y-3">
-            <section className="rounded-2xl bg-gray-50 p-4 shadow-sm">
-              <p className="mb-3 text-sm font-semibold text-[#0b2545]">Amount</p>
-              <div className="flex items-center gap-3">
+          <div className="relative space-y-4">
+            <section className="rounded-3xl bg-gray-50 p-5 shadow-sm md:p-6">
+              <p className="mb-4 text-base font-semibold text-[#0b2545]">Amount</p>
+              <div className="flex items-center gap-4">
                 <CurrencySide
                   id="currency-base"
                   currency={baseCurrency}
@@ -263,7 +260,7 @@ export default function Currencies() {
                   inputMode="decimal"
                   value={amountMasked}
                   onChange={handleAmountChange}
-                  className="w-[42%] min-w-[7.5rem] bg-transparent text-right text-3xl font-semibold text-[#0b2545] outline-none placeholder:text-[#8da9c4]"
+                  className="w-[46%] min-w-[9rem] bg-transparent text-right text-4xl font-semibold tracking-tight text-[#0b2545] outline-none placeholder:text-[#8da9c4] md:text-5xl"
                   placeholder="0.00"
                   aria-label="Amount to convert"
                 />
@@ -279,42 +276,42 @@ export default function Currencies() {
 
             <div className="relative z-10 -my-1 flex flex-col items-center gap-2">
               {rateError ? (
-                <p className="max-w-[90%] text-center text-xs text-red-600">{rateError}</p>
+                <p className="max-w-[90%] text-center text-sm text-red-600">{rateError}</p>
               ) : rateMatchesPair && rate && baseCurrency && quoteCurrency ? (
-                <p className="max-w-[90%] text-center text-xs leading-relaxed text-[#134074]">
+                <p className="max-w-[90%] text-center text-sm leading-relaxed text-[#134074]">
                   1 {baseCurrency.iso_code} ({baseCurrency.name}) = {formatRate(rate.rate)}{' '}
                   {quoteCurrency.iso_code} ({quoteCurrency.name})
                 </p>
               ) : loadingRate ? (
-                <p className="text-center text-xs text-gray-500">Updating rate...</p>
+                <p className="text-center text-sm text-gray-500">Updating rate...</p>
               ) : null}
 
               <button
                 type="button"
                 onClick={swap}
                 aria-label="Swap currencies"
-                className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#134074] text-white shadow-lg transition hover:bg-[#0b2545]"
+                className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full bg-[#134074] text-white shadow-lg transition hover:bg-[#0b2545]"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-6 w-6">
                   <path d="M7 7h11l-3-3M17 17H6l3 3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
             </div>
 
-            <section className="rounded-2xl bg-gray-50 p-4 shadow-sm">
-              <p className="mb-3 text-sm font-semibold text-[#0b2545]">Converted</p>
-              <div className="flex items-center gap-3">
+            <section className="rounded-3xl bg-gray-50 p-5 shadow-sm md:p-6">
+              <p className="mb-4 text-base font-semibold text-[#0b2545]">Converted</p>
+              <div className="flex items-center gap-4">
                 <CurrencySide
                   id="currency-quote"
                   currency={quoteCurrency}
                   currencies={currencies}
                   onChange={setQuote}
                 />
-                <div className="w-[42%] min-w-[7.5rem] text-right">
+                <div className="w-[46%] min-w-[9rem] text-right">
                   {loadingRate && converted === null ? (
-                    <span className="text-lg text-[#134074]">...</span>
+                    <span className="text-2xl text-[#134074]">...</span>
                   ) : (
-                    <span className="text-3xl font-semibold text-[#134074]">
+                    <span className="text-4xl font-semibold tracking-tight text-[#134074] md:text-5xl">
                       {converted !== null ? formatAmount(converted) : '—'}
                     </span>
                   )}
@@ -328,8 +325,8 @@ export default function Currencies() {
                 onRemove={removeFavorite}
               />
 
-              <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-gray-500">
-                <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-600">
+              <p className="mt-5 flex items-center justify-center gap-1.5 text-sm text-gray-500">
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-600">
                   ↑
                 </span>
                 {rateMatchesPair && rate ? (

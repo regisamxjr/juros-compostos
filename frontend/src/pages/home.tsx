@@ -63,7 +63,7 @@ export default function Home() {
             )}
 
             {abaAtiva === 'moedas' && (
-                <div className="max-w-xl mx-auto">
+                <div className="mx-auto max-w-3xl">
                     <CurrencyTrends />
                 </div>
             )}
