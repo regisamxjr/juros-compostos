@@ -57,7 +57,7 @@ export function useCurrencyConverter(
         if (controller.signal.aborted) return
         setCurrencies([])
         setCurrenciesError(
-          error instanceof Error ? error.message : 'Não foi possível carregar as moedas'
+          error instanceof Error ? error.message : 'Could not load currencies'
         )
       } finally {
         if (!controller.signal.aborted) {
@@ -68,7 +68,7 @@ export function useCurrencyConverter(
 
     void load()
     return () => controller.abort()
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- recarrega só sob demanda
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reload only on demand
   }, [currenciesVersion])
 
   useEffect(() => {
@@ -96,7 +96,7 @@ export function useCurrencyConverter(
         setRate(null)
         lastRatesKey.current = null
         setRateError(
-          error instanceof Error ? error.message : 'Não foi possível obter a cotação'
+          error instanceof Error ? error.message : 'Could not fetch the exchange rate'
         )
       } finally {
         if (!controller.signal.aborted) {

@@ -20,7 +20,7 @@ export default async (req: Request, _context: Context) => {
   }
 
   if (req.method !== 'GET') {
-    return json(405, { error: 'Método não permitido' })
+    return json(405, { error: 'Method not allowed' })
   }
 
   try {
@@ -34,20 +34,20 @@ export default async (req: Request, _context: Context) => {
 
     if (!base || !isValidCurrencyCodeFormat(base)) {
       return json(400, {
-        error: 'Parâmetro base inválido. Use um código de moeda válido (ex.: EUR).',
+        error: 'Invalid base parameter. Use a valid currency code (e.g. EUR).',
       })
     }
 
     if (quotes.length === 0) {
       return json(400, {
-        error: 'Parâmetro quotes é obrigatório (ex.: quotes=BRL).',
+        error: 'The quotes parameter is required (e.g. quotes=BRL).',
       })
     }
 
     for (const quote of quotes) {
       if (!isValidCurrencyCodeFormat(quote)) {
         return json(400, {
-          error: `Código de moeda inválido em quotes: ${quote}`,
+          error: `Invalid currency code in quotes: ${quote}`,
         })
       }
     }
@@ -56,7 +56,7 @@ export default async (req: Request, _context: Context) => {
     const unknown = [base, ...quotes].filter((code) => !knownCodes.has(code))
     if (unknown.length > 0) {
       return json(400, {
-        error: `Código(s) de moeda não suportado(s): ${unknown.join(', ')}`,
+        error: `Unsupported currency code(s): ${unknown.join(', ')}`,
       })
     }
 
@@ -94,7 +94,7 @@ export default async (req: Request, _context: Context) => {
     const err = error as FrankfurterError
     console.error('[api/rates]', err)
     return json(err.status && err.status < 500 ? err.status : 502, {
-      error: err.message || 'Erro interno ao consultar câmbio',
+      error: err.message || 'Internal error fetching exchange rates',
     })
   }
 }

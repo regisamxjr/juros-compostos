@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Plugin } from 'vite'
 import currencies from './netlify/functions/currencies'
+import history from './netlify/functions/history'
 import rates from './netlify/functions/rates'
 
 type Handler = (req: Request) => Promise<Response>
@@ -56,11 +57,15 @@ export function localCurrencyApi(): Plugin {
             await pipeToNode(req, res, rates as Handler)
             return
           }
+          if (url.startsWith('/api/history')) {
+            await pipeToNode(req, res, history as Handler)
+            return
+          }
         } catch (error) {
           console.error('[local-currency-api]', error)
           res.statusCode = 500
           res.setHeader('Content-Type', 'application/json')
-          res.end(JSON.stringify({ error: 'Erro interno na API local' }))
+          res.end(JSON.stringify({ error: 'Internal error in local API' }))
           return
         }
 
