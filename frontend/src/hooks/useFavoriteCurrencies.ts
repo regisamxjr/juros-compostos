@@ -1,7 +1,25 @@
 import { useCallback, useState } from 'react'
 
-const STORAGE_KEY = 'planinvest:favorite-currencies'
-export const DEFAULT_FAVORITE_CURRENCIES = ['USD', 'EUR', 'SEK'] as const
+const STORAGE_KEY = 'planinvest:favorite-currencies-v4'
+const MAX_FAVORITES = 4
+export const DEFAULT_FAVORITE_CURRENCIES = ['EUR', 'USD', 'BRL', 'SEK'] as const
+
+function normalizeList(codes: string[]) {
+  return codes
+    .map((code) => code.toUpperCase())
+    .filter((code, index, list) => /^[A-Z]{3}$/.test(code) && list.indexOf(code) === index)
+    .slice(0, MAX_FAVORITES)
+}
+
+/** Garante SEK e demais padrões quando ainda há espaço (ex.: favoritos salvos sem a coroa). */
+function withDefaultFavorites(codes: string[]) {
+  const next = normalizeList(codes)
+  for (const code of DEFAULT_FAVORITE_CURRENCIES) {
+    if (next.length >= MAX_FAVORITES) break
+    if (!next.includes(code)) next.push(code)
+  }
+  return next.length > 0 ? next : [...DEFAULT_FAVORITE_CURRENCIES]
+}
 
 function readFavorites(): string[] {
   try {
@@ -11,12 +29,11 @@ function readFavorites(): string[] {
     const parsed = JSON.parse(raw)
     if (!Array.isArray(parsed)) return [...DEFAULT_FAVORITE_CURRENCIES]
 
-    const codes = parsed
-      .filter((code): code is string => typeof code === 'string')
-      .map((code) => code.toUpperCase())
-      .filter((code, index, list) => /^[A-Z]{3}$/.test(code) && list.indexOf(code) === index)
+    const codes = withDefaultFavorites(
+      parsed.filter((code): code is string => typeof code === 'string')
+    )
 
-    return codes.length > 0 ? codes : [...DEFAULT_FAVORITE_CURRENCIES]
+    return codes
   } catch {
     return [...DEFAULT_FAVORITE_CURRENCIES]
   }
@@ -24,7 +41,7 @@ function readFavorites(): string[] {
 
 function writeFavorites(codes: string[]) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(codes))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalizeList(codes)))
   } catch {
     // ignore quota / private mode
   }
@@ -43,9 +60,15 @@ export function useFavoriteCurrencies() {
     if (!/^[A-Z]{3}$/.test(normalized)) return
 
     setFavorites((current) => {
-      const next = current.includes(normalized)
-        ? current.filter((item) => item !== normalized)
-        : [...current, normalized]
+      if (current.includes(normalized)) {
+        const next = current.filter((item) => item !== normalized)
+        writeFavorites(next)
+        return next
+      }
+
+      if (current.length >= MAX_FAVORITES) return current
+
+      const next = [...current, normalized]
       writeFavorites(next)
       return next
     })
@@ -56,7 +79,9 @@ export function useFavoriteCurrencies() {
     if (!/^[A-Z]{3}$/.test(normalized)) return
 
     setFavorites((current) => {
-      if (current.includes(normalized)) return current
+      if (current.includes(normalized) || current.length >= MAX_FAVORITES) {
+        return current
+      }
       const next = [...current, normalized]
       writeFavorites(next)
       return next

@@ -1,8 +1,11 @@
 import Home from './pages/home'
+import { LanguageProvider } from './language/LanguageContext'
 
 function App() {
   return (
-    <Home />
+    <LanguageProvider>
+      <Home />
+    </LanguageProvider>
   )
 }
 

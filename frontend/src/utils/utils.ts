@@ -4,14 +4,14 @@ export function parseCurrency(value: string): number {
   return parseFloat(numericValue) / 100
 }
 
-export function applyCurrencyMask(value: string): string {
+export function applyCurrencyMask(value: string, locale = 'pt-BR'): string {
   const numericValue = value.replace(/\D/g, '')
 
   if (!numericValue) return ''
 
   const number = parseFloat(numericValue) / 100
 
-  return number.toLocaleString('en-US', {
+  return number.toLocaleString(locale, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })

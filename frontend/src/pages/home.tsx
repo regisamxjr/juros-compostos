@@ -4,71 +4,72 @@ import Resultado from '../components/resultado'
 import Tabela from '../components/tabela'
 import Header from '../components/header'
 import CurrencyTrends from '../components/currency-trends'
+import { useLanguage } from '../language/LanguageContext'
 
 interface CalculoData {
-    resultado: number
-    capital: number
-    taxa: number
-    tempo: number
-    unidadeTempo: 'anos' | 'meses'
-    aporteMensal: number
+  resultado: number
+  capital: number
+  taxa: number
+  tempo: number
+  unidadeTempo: 'anos' | 'meses'
+  aporteMensal: number
 }
 
 export default function Home() {
-    const [abaAtiva, setAbaAtiva] = useState<SimulatorTab>('calcular')
-    const [dadosCalculo, setDadosCalculo] = useState<CalculoData | null>(null)
+  const { t } = useLanguage()
+  const [abaAtiva, setAbaAtiva] = useState<SimulatorTab>('calcular')
+  const [dadosCalculo, setDadosCalculo] = useState<CalculoData | null>(null)
 
-    const handleCalculate = (data: CalculoData) => {
-        setDadosCalculo(data)
-    }
+  const handleCalculate = (data: CalculoData) => {
+    setDadosCalculo(data)
+  }
 
-    return (
-        <div>
-            <Header />
-            <div className="container mx-auto px-4 py-8 space-y-8">
-                <div className="max-w-4xl mx-auto">
-                    <Form
-                        abaAtiva={abaAtiva}
-                        onAbaChange={setAbaAtiva}
-                        onCalculate={handleCalculate}
-                    />
-                </div>
+  return (
+    <div>
+      <Header />
+      <div className="container mx-auto space-y-8 px-4 py-8">
+        <div className="mx-auto max-w-4xl">
+          <Form
+            abaAtiva={abaAtiva}
+            onAbaChange={setAbaAtiva}
+            onCalculate={handleCalculate}
+          />
+        </div>
 
-            {abaAtiva === 'calcular' && dadosCalculo && (
-                <div className="space-y-8">
-                    <div className="max-w-4xl mx-auto">
-                        <Resultado 
-                            resultado={dadosCalculo.resultado}
-                            capital={dadosCalculo.capital}
-                            taxa={dadosCalculo.taxa}
-                            tempo={dadosCalculo.tempo}
-                            unidadeTempo={dadosCalculo.unidadeTempo}
-                            aporteMensal={dadosCalculo.aporteMensal}
-                        />
-                    </div>
+        {abaAtiva === 'calcular' && dadosCalculo && (
+          <div className="space-y-8">
+            <div className="mx-auto max-w-4xl">
+              <Resultado
+                resultado={dadosCalculo.resultado}
+                capital={dadosCalculo.capital}
+                taxa={dadosCalculo.taxa}
+                tempo={dadosCalculo.tempo}
+                unidadeTempo={dadosCalculo.unidadeTempo}
+                aporteMensal={dadosCalculo.aporteMensal}
+              />
+            </div>
 
-                    <div className="max-w-4xl mx-auto">
-                        <h2 className="mb-4 text-center text-2xl font-bold text-gray-700">
-                            Growth Table
-                        </h2>
-                        <Tabela 
-                            capital={dadosCalculo.capital}
-                            taxa={dadosCalculo.taxa}
-                            tempo={dadosCalculo.tempo}
-                            unidadeTempo={dadosCalculo.unidadeTempo}
-                            aporteMensal={dadosCalculo.aporteMensal}
-                        />
-                    </div>
-                </div>
-            )}
+            <div className="mx-auto max-w-4xl">
+              <h2 className="mb-4 text-center text-2xl font-bold text-gray-700">
+                {t('growthTable')}
+              </h2>
+              <Tabela
+                capital={dadosCalculo.capital}
+                taxa={dadosCalculo.taxa}
+                tempo={dadosCalculo.tempo}
+                unidadeTempo={dadosCalculo.unidadeTempo}
+                aporteMensal={dadosCalculo.aporteMensal}
+              />
+            </div>
+          </div>
+        )}
 
             {abaAtiva === 'moedas' && (
-                <div className="mx-auto max-w-3xl">
+                <div className="mx-auto max-w-2xl px-1">
                     <CurrencyTrends />
                 </div>
             )}
-
-            </div>
-        </div>
-    )
+      </div>
+    </div>
+  )
 }

@@ -10,6 +10,7 @@ import { parseCurrency, applyCurrencyMask } from '../utils/utils'
 import Currencies from './currencies'
 import Meta from './meta'
 import { AffixedInput, Field } from './field'
+import { useLanguage } from '../language/LanguageContext'
 
 export type SimulatorTab = 'calcular' | 'meta' | 'moedas'
 
@@ -27,8 +28,11 @@ interface FormProps {
 }
 
 export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
-  const [capital, setCapital] = useState('10,000.00')
-  const [aporteMensal, setAporteMensal] = useState('2,400.00')
+  const { t, locale } = useLanguage()
+  const [capital, setCapital] = useState(() => applyCurrencyMask('1000000', 'pt-BR'))
+  const [aporteMensal, setAporteMensal] = useState(() =>
+    applyCurrencyMask('240000', 'pt-BR')
+  )
   const [taxa, setTaxa] = useState('10')
   const [periodoTaxa, setPeriodoTaxa] = useState<'anual' | 'mensal'>('anual')
   const [tempo, setTempo] = useState('24')
@@ -46,26 +50,25 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
     const tempoNum = parseFloat(tempoClean)
 
     if (isNaN(capitalNum) || capitalNum < 0) {
-      alert('Please enter a valid initial amount')
+      alert(t('alertValidInitial'))
       return
     }
 
     if (isNaN(taxaInformada) || taxaInformada <= 0) {
-      alert('Please enter a valid interest rate greater than zero')
+      alert(t('alertValidRate'))
       return
     }
 
     if (isNaN(tempoNum) || tempoNum <= 0) {
-      alert('Please enter a valid period greater than zero')
+      alert(t('alertValidPeriod'))
       return
     }
 
     if (isNaN(aporteNum) || aporteNum < 0) {
-      alert('Please enter a valid monthly contribution')
+      alert(t('alertValidContribution'))
       return
     }
 
-    // Formulas expect an annual rate in decimal form
     const taxaAnual = periodoTaxa === 'anual' ? taxaInformada : taxaInformada * 12
 
     let calculo: number
@@ -83,7 +86,7 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
     }
 
     if (isNaN(calculo) || !isFinite(calculo)) {
-      alert('Calculation error. Please check the values entered.')
+      alert(t('alertCalcError'))
       return
     }
 
@@ -98,11 +101,11 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
   }
 
   const handleCapitalChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setCapital(applyCurrencyMask(e.target.value))
+    setCapital(applyCurrencyMask(e.target.value, locale))
   }
 
   const handleAporteChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setAporteMensal(applyCurrencyMask(e.target.value))
+    setAporteMensal(applyCurrencyMask(e.target.value, locale))
   }
 
   const handleClear = () => {
@@ -119,46 +122,53 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
       ativa ? 'bg-[#134074] text-white' : 'bg-gray-50 text-gray-700 hover:bg-gray-100'
     }`
 
+  const hero =
+    abaAtiva === 'meta'
+      ? { title: t('heroTitleGoal'), subtitle: t('heroSubtitleGoal') }
+      : abaAtiva === 'moedas'
+        ? { title: t('heroTitleCurrencies'), subtitle: t('heroSubtitleCurrencies') }
+        : { title: t('heroTitleCompound'), subtitle: t('heroSubtitleCompound') }
+
   return (
     <div className="w-full">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold text-[#0b2545] mb-2">
-          See your future in investments
+      <div className="mb-8 text-center">
+        <h1 className="mb-2 text-3xl font-bold text-[#0b2545] md:text-4xl">
+          {hero.title}
         </h1>
-        <h2 className="text-2xl md:text-3xl font-semibold text-[#134074]">
-          Compound Interest Calculator
+        <h2 className="text-2xl font-semibold text-[#134074] md:text-3xl">
+          {hero.subtitle}
         </h2>
       </div>
 
-      <div className="bg-gray-100 rounded-lg shadow-lg overflow-hidden">
+      <div className="overflow-hidden rounded-lg bg-gray-100 shadow-lg">
         <div className="flex border-b border-gray-200">
           <button
             type="button"
             onClick={() => onAbaChange('calcular')}
             className={tabClass(abaAtiva === 'calcular')}
           >
-            Compound Interest
+            {t('tabCompound')}
           </button>
           <button
             type="button"
             onClick={() => onAbaChange('meta')}
             className={tabClass(abaAtiva === 'meta')}
           >
-            Goal
+            {t('tabGoal')}
           </button>
           <button
             type="button"
             onClick={() => onAbaChange('moedas')}
             className={tabClass(abaAtiva === 'moedas')}
           >
-            Currencies
+            {t('tabCurrencies')}
           </button>
         </div>
 
         {abaAtiva === 'calcular' ? (
           <form onSubmit={handleSubmit} className="bg-gray-100 p-6 md:p-10">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 mb-8">
-              <Field id="capital" label="Initial amount">
+            <div className="mb-8 grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-2">
+              <Field id="capital" label={t('initialAmount')}>
                 <AffixedInput
                   id="capital"
                   prefix="R$"
@@ -168,7 +178,7 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
                 />
               </Field>
 
-              <Field id="aporte-mensal" label="Monthly contribution">
+              <Field id="aporte-mensal" label={t('monthlyContribution')}>
                 <AffixedInput
                   id="aporte-mensal"
                   prefix="R$"
@@ -178,7 +188,7 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
                 />
               </Field>
 
-              <Field id="taxa" label="Interest rate">
+              <Field id="taxa" label={t('interestRate')}>
                 <AffixedInput
                   id="taxa"
                   prefix="%"
@@ -191,14 +201,14 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
                     value: periodoTaxa,
                     onChange: (value) => setPeriodoTaxa(value as 'anual' | 'mensal'),
                     options: [
-                      { value: 'anual', label: 'annual' },
-                      { value: 'mensal', label: 'monthly' },
+                      { value: 'anual', label: t('annual') },
+                      { value: 'mensal', label: t('monthly') },
                     ],
                   }}
                 />
               </Field>
 
-              <Field id="tempo" label="Period">
+              <Field id="tempo" label={t('period')}>
                 <AffixedInput
                   id="tempo"
                   placeholder="24"
@@ -210,8 +220,8 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
                     value: unidadeTempo,
                     onChange: (value) => setUnidadeTempo(value as 'anos' | 'meses'),
                     options: [
-                      { value: 'meses', label: 'month(s)' },
-                      { value: 'anos', label: 'year(s)' },
+                      { value: 'meses', label: t('monthsUnit') },
+                      { value: 'anos', label: t('yearsUnit') },
                     ],
                   }}
                 />
@@ -223,14 +233,14 @@ export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
                 type="submit"
                 className="cursor-pointer rounded-lg bg-[#134074] px-10 py-3 font-semibold text-white shadow-sm transition hover:bg-[#0b2545]"
               >
-                Calculate
+                {t('calculate')}
               </button>
               <button
                 type="button"
                 onClick={handleClear}
                 className="cursor-pointer text-sm font-medium text-[#334155] transition hover:text-[#0b2545]"
               >
-                Clear
+                {t('clear')}
               </button>
             </div>
           </form>
