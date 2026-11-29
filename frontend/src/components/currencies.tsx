@@ -266,9 +266,7 @@ export default function Currencies() {
           </div>
         )}
 
-        <p className="text-center text-xs text-gray-500">
-          Taxas de referência (Frankfurter), não cotações financeiras em tempo real.
-        </p>
+        
       </div>
     </div>
   )
