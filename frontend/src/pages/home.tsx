@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Form } from '../components/forms'
+import { Form, type AbaSimulador } from '../components/forms'
 import Resultado from '../components/resultado'
 import Tabela from '../components/tabela'
 import Header from '../components/header'
@@ -14,6 +14,7 @@ interface CalculoData {
 }
 
 export default function Home() {
+    const [abaAtiva, setAbaAtiva] = useState<AbaSimulador>('calcular')
     const [dadosCalculo, setDadosCalculo] = useState<CalculoData | null>(null)
 
     const handleCalculate = (data: CalculoData) => {
@@ -25,10 +26,14 @@ export default function Home() {
             <Header />
             <div className="container mx-auto px-4 py-8 space-y-8">
                 <div className="max-w-4xl mx-auto">
-                    <Form onCalculate={handleCalculate} />
+                    <Form
+                        abaAtiva={abaAtiva}
+                        onAbaChange={setAbaAtiva}
+                        onCalculate={handleCalculate}
+                    />
                 </div>
 
-            {dadosCalculo && (
+            {abaAtiva === 'calcular' && dadosCalculo && (
                 <div className="space-y-8">
                     <div className="max-w-4xl mx-auto">
                         <Resultado 
@@ -60,4 +65,3 @@ export default function Home() {
         </div>
     )
 }
-
