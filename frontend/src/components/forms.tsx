@@ -11,7 +11,11 @@ import Currencies from './currencies'
 import Meta from './meta'
 import { AffixedInput, Field } from './field'
 
+export type AbaSimulador = 'calcular' | 'meta' | 'moedas'
+
 interface FormProps {
+  abaAtiva: AbaSimulador
+  onAbaChange: (aba: AbaSimulador) => void
   onCalculate: (data: {
     resultado: number
     capital: number
@@ -22,8 +26,7 @@ interface FormProps {
   }) => void
 }
 
-export const Form = ({ onCalculate }: FormProps) => {
-  const [abaAtiva, setAbaAtiva] = useState<'calcular' | 'meta' | 'moedas'>('calcular')
+export const Form = ({ abaAtiva, onAbaChange, onCalculate }: FormProps) => {
   const [capital, setCapital] = useState('10.000,00')
   const [aporteMensal, setAporteMensal] = useState('2.400,00')
   const [taxa, setTaxa] = useState('10')
@@ -131,21 +134,21 @@ export const Form = ({ onCalculate }: FormProps) => {
         <div className="flex border-b border-gray-200">
           <button
             type="button"
-            onClick={() => setAbaAtiva('calcular')}
+            onClick={() => onAbaChange('calcular')}
             className={tabClass(abaAtiva === 'calcular')}
           >
             Juros Compostos
           </button>
           <button
             type="button"
-            onClick={() => setAbaAtiva('meta')}
+            onClick={() => onAbaChange('meta')}
             className={tabClass(abaAtiva === 'meta')}
           >
             Meta
           </button>
           <button
             type="button"
-            onClick={() => setAbaAtiva('moedas')}
+            onClick={() => onAbaChange('moedas')}
             className={tabClass(abaAtiva === 'moedas')}
           >
             Moedas
