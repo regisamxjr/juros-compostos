@@ -1,26 +1,26 @@
 # Planinvest
 
-Simulador financeiro simples para planejar investimentos, metas e conversão de moedas.
+Simple financial simulator for planning investments, goals, and currency conversion.
 
-## O que faz
+## What it does
 
-O app tem três ferramentas:
+The app has three tools:
 
-1. **Juros compostos** — calcula quanto o dinheiro rende ao longo do tempo, com valor inicial, aportes mensais, taxa e período.
-2. **Meta** — mostra quanto você precisa investir por mês para atingir um objetivo e compara outras opções de aporte.
-3. **Moedas** — converte valores entre moedas com cotações de referência da [Frankfurter API](https://www.frankfurter.app/).
+1. **Compound interest** — calculates how money grows over time with an initial amount, monthly contributions, rate, and period.
+2. **Goal** — shows how much you need to invest each month to reach a target and compares other contribution options.
+3. **Currencies** — converts amounts between currencies using reference rates from the [Frankfurter API](https://www.frankfurter.app/).
 
-> As taxas de câmbio são de referência e **não** são cotações financeiras em tempo real.
+> Exchange rates are for reference only and are **not** real-time market quotes.
 
-## Como rodar
+## How to run
 
 ```bash
 npm run dev --prefix frontend
 ```
 
-Abra: [http://127.0.0.1:5173](http://127.0.0.1:5173)
+Open: [http://127.0.0.1:5173](http://127.0.0.1:5173)
 
-A API de câmbio (`/api/*`) roda localmente com as mesmas Netlify Functions.
+The FX API (`/api/*`) runs locally with the same Netlify Functions.
 
 ## Deploy (Netlify)
 
@@ -31,12 +31,12 @@ Site: [planinvest.netlify.app](https://planinvest.netlify.app)
 - Publish: `dist`
 - API: Netlify Functions (`/api/currencies`, `/api/rates`)
 
-Push na branch `main` dispara o deploy automático.
+Pushing to `main` triggers automatic deploy.
 
-## Estrutura
+## Structure
 
 ```
-frontend/                     → interface em React + Vite
-frontend/netlify/functions/   → API de câmbio (local e produção)
-netlify.toml                  → config de build e publish
+frontend/                     → React + Vite UI
+frontend/netlify/functions/   → FX API (local and production)
+netlify.toml                  → build and publish config
 ```

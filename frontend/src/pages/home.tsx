@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Form, type AbaSimulador } from '../components/forms'
+import { Form, type SimulatorTab } from '../components/forms'
 import Resultado from '../components/resultado'
 import Tabela from '../components/tabela'
 import Header from '../components/header'
@@ -14,7 +14,7 @@ interface CalculoData {
 }
 
 export default function Home() {
-    const [abaAtiva, setAbaAtiva] = useState<AbaSimulador>('calcular')
+    const [abaAtiva, setAbaAtiva] = useState<SimulatorTab>('calcular')
     const [dadosCalculo, setDadosCalculo] = useState<CalculoData | null>(null)
 
     const handleCalculate = (data: CalculoData) => {
@@ -48,7 +48,7 @@ export default function Home() {
 
                     <div className="max-w-4xl mx-auto">
                         <h2 className="mb-4 text-center text-2xl font-bold text-gray-700">
-                            Tabela de Evolução
+                            Growth Table
                         </h2>
                         <Tabela 
                             capital={dadosCalculo.capital}

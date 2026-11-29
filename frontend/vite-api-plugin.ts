@@ -60,7 +60,7 @@ export function localCurrencyApi(): Plugin {
           console.error('[local-currency-api]', error)
           res.statusCode = 500
           res.setHeader('Content-Type', 'application/json')
-          res.end(JSON.stringify({ error: 'Erro interno na API local' }))
+          res.end(JSON.stringify({ error: 'Internal error in local API' }))
           return
         }
 

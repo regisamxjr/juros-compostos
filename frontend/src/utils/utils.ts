@@ -11,7 +11,7 @@ export function applyCurrencyMask(value: string): string {
 
   const number = parseFloat(numericValue) / 100
 
-  return number.toLocaleString('pt-BR', {
+  return number.toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })

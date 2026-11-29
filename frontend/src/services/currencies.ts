@@ -35,7 +35,7 @@ async function parseError(response: Response): Promise<string> {
   } catch {
     // ignore
   }
-  return `Erro na API (${response.status})`
+  return `API error (${response.status})`
 }
 
 export async function getCurrencies(

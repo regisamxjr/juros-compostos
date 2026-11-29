@@ -22,7 +22,7 @@ export async function fetchCurrencies() {
 
   if (!response.ok) {
     const detail = await safeReadBody(response)
-    const error = new Error(`Frankfurter /currencies falhou (${response.status})`) as FrankfurterError
+    const error = new Error(`Frankfurter /currencies failed (${response.status})`) as FrankfurterError
     error.status = response.status
     error.detail = detail
     throw error
@@ -30,7 +30,7 @@ export async function fetchCurrencies() {
 
   const data = await response.json()
   if (!Array.isArray(data)) {
-    const error = new Error('Resposta inválida de /currencies') as FrankfurterError
+    const error = new Error('Invalid /currencies response') as FrankfurterError
     error.status = 502
     throw error
   }
@@ -52,7 +52,7 @@ export async function fetchRates(base: string, quotes: string | string[]) {
     const detail = await safeReadBody(response)
     const error = new Error(
       (detail as { message?: string } | null)?.message ||
-        `Frankfurter /rates falhou (${response.status})`
+        `Frankfurter /rates failed (${response.status})`
     ) as FrankfurterError
     error.status = response.status === 422 ? 400 : response.status
     error.detail = detail
@@ -61,7 +61,7 @@ export async function fetchRates(base: string, quotes: string | string[]) {
 
   const data = await response.json()
   if (!Array.isArray(data)) {
-    const error = new Error('Resposta inválida de /rates') as FrankfurterError
+    const error = new Error('Invalid /rates response') as FrankfurterError
     error.status = 502
     throw error
   }

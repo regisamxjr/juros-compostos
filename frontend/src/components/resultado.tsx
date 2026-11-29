@@ -37,7 +37,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
 
     return (
         <div className="bg-gray-100 rounded-lg border border-gray-200 shadow-lg p-3 min-w-[180px]">
-            <p className="font-semibold text-sm text-gray-700 mb-2">{`Período: ${label}`}</p>
+            <p className="font-semibold text-sm text-gray-700 mb-2">{`Period: ${label}`}</p>
             {payload.map((item, index) => {
                 const color = getColor(item.dataKey ?? '')
                 return (
@@ -50,7 +50,7 @@ const CustomTooltip = ({ active, payload, label }: CustomTooltipProps) => {
                             <span className="text-xs font-medium text-gray-600">{item.name}:</span>
                             <span className="text-xs font-semibold text-gray-900 ml-2">
                                 R$ {typeof item.value === 'number' 
-                                    ? item.value.toLocaleString('pt-BR', { 
+                                    ? item.value.toLocaleString('en-US', { 
                                         minimumFractionDigits: 2, 
                                         maximumFractionDigits: 2 
                                     })
@@ -180,50 +180,50 @@ export default function Resultado({ resultado, capital, taxa, tempo, unidadeTemp
     return (
         <div className="w-full space-y-4">
             <div className="text-center">
-                <h2 className="text-2xl font-bold">Resultado Final</h2>
+                <h2 className="text-2xl font-bold">Final Result</h2>
                 
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
                 <div className="bg-gray-100 rounded-lg shadow-md p-6 border border-gray-200">
-                    <h3 className="text-sm font-medium text-gray-600 mb-2">Valor Total</h3>
+                    <h3 className="text-sm font-medium text-gray-600 mb-2">Total Value</h3>
                     <p className="text-2xl font-bold text-[#0b2545]">
-                        R$ {valoresCards.valorTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        R$ {valoresCards.valorTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">Valor final acumulado</p>
+                    <p className="text-xs text-gray-500 mt-1">Final accumulated amount</p>
                 </div>
                 
                 <div className="bg-gray-100 rounded-lg shadow-md p-6 border border-gray-200">
-                    <h3 className="text-sm font-medium text-gray-600 mb-2">Valor Total Investido</h3>
+                    <h3 className="text-sm font-medium text-gray-600 mb-2">Total Invested</h3>
                     <p className="text-2xl font-bold text-[#3b82f6]">
-                        R$ {valoresCards.valorTotalInvestido.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        R$ {valoresCards.valorTotalInvestido.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">Capital inicial + aportes</p>
+                    <p className="text-xs text-gray-500 mt-1">Initial capital + contributions</p>
                 </div>
                 
                 <div className="bg-gray-100 rounded-lg shadow-md p-6 border border-gray-200">
-                    <h3 className="text-sm font-medium text-gray-600 mb-2">Juros Total</h3>
+                    <h3 className="text-sm font-medium text-gray-600 mb-2">Total Interest</h3>
                     <p className="text-2xl font-bold text-[#f97316]">
-                        R$ {valoresCards.jurosTotal.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        R$ {valoresCards.jurosTotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </p>
-                    <p className="text-xs text-gray-500 mt-1">Rendimento obtido</p>
+                    <p className="text-xs text-gray-500 mt-1">Return earned</p>
                 </div>
             </div>
             
             <div>
-                <h3 className="text-lg text-center font-semibold mb-4 text-[#0b2545]">Gráfico:</h3>
+                <h3 className="text-lg text-center font-semibold mb-4 text-[#0b2545]">Chart</h3>
                 
                 <div className="mb-4 flex flex-col sm:flex-row gap-4 justify-center items-start sm:items-center">
                     <div className="flex items-center gap-3">
                         <div className="w-4 h-4 bg-[#f97316] border-2 border-[#f97316]"></div>
                         <div>
-                            <p className="font-semibold text-sm text-[#0b2545]">Total em juros</p>
+                            <p className="font-semibold text-sm text-[#0b2545]">Total with interest</p>
                         </div>
                     </div>
                     <div className="flex items-center gap-3">
                         <div className="w-4 h-4  bg-[#3b82f6] border-2 border-[#3b82f6]"></div>
                         <div>
-                            <p className="font-semibold text-sm text-[#0b2545]">Valor Investido</p>
+                            <p className="font-semibold text-sm text-[#0b2545]">Amount Invested</p>
                         </div>
                     </div>
                 </div>
@@ -270,7 +270,7 @@ export default function Resultado({ resultado, capital, taxa, tempo, unidadeTemp
                                 fill="url(#colorTotalJuros)"
                                 fillOpacity={0.6}
                                 dot={{ r: 4, fill: "#f97316" }}
-                                name="Total em juros"
+                                name="Total with interest"
                             />
                             <Area 
                                 type="monotone" 
@@ -280,7 +280,7 @@ export default function Resultado({ resultado, capital, taxa, tempo, unidadeTemp
                                 fill="url(#colorValorInvestido)"
                                 fillOpacity={0.4}
                                 dot={{ r: 4, fill: "#ffffff", stroke: "#3b82f6", strokeWidth: 2 }}
-                                name="Valor Investido"
+                                name="Amount Invested"
                             />
                         </AreaChart>
                     </ResponsiveContainer>

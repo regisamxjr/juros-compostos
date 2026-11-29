@@ -51,14 +51,14 @@ function flagEmoji(isoCode: string) {
 }
 
 function formatRate(rate: number) {
-  return rate.toLocaleString('pt-BR', {
+  return rate.toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 4,
   })
 }
 
 function formatAmount(value: number) {
-  return value.toLocaleString('pt-BR', {
+  return value.toLocaleString('en-US', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   })
@@ -67,7 +67,7 @@ function formatAmount(value: number) {
 function formatUpdatedAt(date: string) {
   const [year, month, day] = date.split('-').map(Number)
   if (!year || !month || !day) return date
-  return new Date(year, month - 1, day).toLocaleDateString('pt-BR')
+  return new Date(year, month - 1, day).toLocaleDateString('en-US')
 }
 
 function CurrencySide({
@@ -103,7 +103,7 @@ function CurrencySide({
             </svg>
           </span>
           <span className="block truncate text-sm text-gray-500">
-            {currency?.name ?? 'Selecionar'}
+            {currency?.name ?? 'Select'}
           </span>
         </span>
         <select
@@ -111,7 +111,7 @@ function CurrencySide({
           value={currency?.iso_code ?? ''}
           onChange={(e) => onChange(e.target.value)}
           className="absolute inset-0 cursor-pointer opacity-0"
-          aria-label="Selecionar moeda"
+          aria-label="Select currency"
         >
           {currencies.map((item) => (
             <option key={item.iso_code} value={item.iso_code}>
@@ -125,9 +125,9 @@ function CurrencySide({
         <button
           type="button"
           onClick={onToggleFavorite}
-          aria-label={isFavorite ? `Remover ${currency.iso_code} dos atalhos` : `Salvar ${currency.iso_code} nos atalhos`}
+          aria-label={isFavorite ? `Remove ${currency.iso_code} from shortcuts` : `Save ${currency.iso_code} to shortcuts`}
           aria-pressed={isFavorite}
-          title={isFavorite ? 'Remover dos atalhos' : 'Salvar nos atalhos'}
+          title={isFavorite ? 'Remove from shortcuts' : 'Save to shortcuts'}
           className={`flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition ${
             isFavorite
               ? 'bg-[#f97316]/15 text-[#f97316]'
@@ -171,7 +171,7 @@ function FavoriteShortcuts({
 
   return (
     <div className="mt-3 flex flex-wrap items-center gap-2">
-      <span className="text-xs font-medium text-gray-500">Atalhos:</span>
+      <span className="text-xs font-medium text-gray-500">Shortcuts:</span>
       {available.map((item) => {
         const active = item.iso_code === selectedCode
         return (
@@ -192,7 +192,7 @@ function FavoriteShortcuts({
             <button
               type="button"
               onClick={() => onRemove(item.iso_code)}
-              aria-label={`Remover atalho ${item.iso_code}`}
+              aria-label={`Remove ${item.iso_code} shortcut`}
               className={`inline-flex h-[26px] w-6 cursor-pointer items-center justify-center rounded-r-full border border-l-0 text-[11px] transition ${
                 active
                   ? 'border-[#134074] bg-[#0b2545] text-white/80 hover:text-white'
@@ -226,7 +226,7 @@ export default function Currencies() {
 
   const { favorites, isFavorite, toggleFavorite, removeFavorite } = useFavoriteCurrencies()
 
-  const [amountMasked, setAmountMasked] = useState('100,00')
+  const [amountMasked, setAmountMasked] = useState('100.00')
 
   const amount = useMemo(() => parseCurrency(amountMasked), [amountMasked])
 
@@ -259,24 +259,24 @@ export default function Currencies() {
     <div className="bg-gray-100 p-5 md:p-8">
       <div className="mx-auto w-full max-w-xl space-y-4">
         <div>
-          <h3 className="text-2xl font-bold text-[#134074]">Converter</h3>
+          <h3 className="text-2xl font-bold text-[#134074]">Convert</h3>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-500">
             <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-[10px] font-bold text-emerald-600">
               ↑
             </span>
             {rateMatchesPair && rate ? (
-              <>Atualizado: {formatUpdatedAt(rate.date)}</>
+              <>Updated: {formatUpdatedAt(rate.date)}</>
             ) : loadingRate ? (
-              <>Atualizando cotação...</>
+              <>Updating rate...</>
             ) : (
-              <>Aguardando cotação</>
+              <>Waiting for rate</>
             )}
           </p>
         </div>
 
         {loadingCurrencies ? (
           <div className="rounded-2xl bg-gray-50 p-8 text-center text-[#134074] shadow-sm">
-            Carregando moedas...
+            Loading currencies...
           </div>
         ) : currenciesError ? (
           <div className="space-y-3 rounded-2xl bg-gray-50 p-6 text-center shadow-sm">
@@ -286,13 +286,13 @@ export default function Currencies() {
               onClick={reloadCurrencies}
               className="cursor-pointer rounded-xl bg-[#134074] px-4 py-2 font-semibold text-white"
             >
-              Tentar novamente
+              Try again
             </button>
           </div>
         ) : (
           <div className="relative space-y-3">
             <section className="rounded-2xl bg-gray-50 p-4 shadow-sm">
-              <p className="mb-3 text-sm font-semibold text-[#0b2545]">Valor</p>
+              <p className="mb-3 text-sm font-semibold text-[#0b2545]">Amount</p>
               <div className="flex items-center gap-3">
                 <CurrencySide
                   id="currency-base"
@@ -309,8 +309,8 @@ export default function Currencies() {
                   value={amountMasked}
                   onChange={handleAmountChange}
                   className="w-[42%] min-w-[7.5rem] bg-transparent text-right text-3xl font-semibold text-[#0b2545] outline-none placeholder:text-[#8da9c4]"
-                  placeholder="0,00"
-                  aria-label="Valor a converter"
+                  placeholder="0.00"
+                  aria-label="Amount to convert"
                 />
               </div>
               <FavoriteShortcuts
@@ -326,7 +326,7 @@ export default function Currencies() {
               <button
                 type="button"
                 onClick={swap}
-                aria-label="Inverter moedas"
+                aria-label="Swap currencies"
                 className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#134074] text-white shadow-lg transition hover:bg-[#0b2545]"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
@@ -336,7 +336,7 @@ export default function Currencies() {
             </div>
 
             <section className="rounded-2xl bg-gray-50 p-4 shadow-sm">
-              <p className="mb-3 text-sm font-semibold text-[#0b2545]">Convertido</p>
+              <p className="mb-3 text-sm font-semibold text-[#0b2545]">Converted</p>
               <div className="flex items-center gap-3">
                 <CurrencySide
                   id="currency-quote"
@@ -378,8 +378,8 @@ export default function Currencies() {
         )}
 
         <p className="text-center text-xs text-gray-500">
-          Taxas de referência (Frankfurter), não cotações financeiras em tempo real.
-          Use a estrela para salvar moedas nos atalhos.
+          Reference rates (Frankfurter), not real-time market quotes.
+          Use the star to save currencies as shortcuts.
         </p>
       </div>
     </div>
