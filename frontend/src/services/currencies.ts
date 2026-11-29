@@ -32,6 +32,7 @@ interface HistoryResponse {
   cached: boolean
   base: string
   months: number
+  group?: 'week' | 'month'
   from: string
   to: string
   rates: RateQuote[]
@@ -89,6 +90,7 @@ export async function getRateHistory(
     base?: string
     quotes?: string | string[]
     months?: number
+    group?: 'week' | 'month'
   } = {},
   signal?: AbortSignal
 ): Promise<HistoryResponse> {
@@ -100,6 +102,7 @@ export async function getRateHistory(
     base: options.base || 'BRL',
     quotes: quotesParam,
     months: String(options.months ?? 6),
+    group: options.group || 'month',
   })
 
   const response = await fetch(`/api/history?${params}`, { signal })

@@ -3,7 +3,7 @@ import { useCurrencyConverter } from '../hooks/useCurrencyConverter'
 import { useFavoriteCurrencies } from '../hooks/useFavoriteCurrencies'
 import { applyCurrencyMask, parseCurrency } from '../utils/utils'
 import type { Currency } from '../services/currencies'
-import CurrencyTrends from './currency-trends'
+import EurDropAlert from './eur-drop-alert'
 
 const COUNTRY_BY_CURRENCY: Record<string, string> = {
   USD: 'US',
@@ -258,7 +258,7 @@ export default function Currencies() {
           <h3 className="text-2xl font-bold text-[#134074]">Convert</h3>
         </div>
 
-        <CurrencyTrends />
+        <EurDropAlert />
 
         {loadingCurrencies ? (
           <div className="rounded-2xl bg-gray-50 p-8 text-center text-[#134074] shadow-sm">

@@ -157,20 +157,23 @@ export default function CurrencyTrends() {
   )
 
   return (
-    <section className="rounded-2xl bg-gray-50 p-4 shadow-sm" aria-label="Main currency trends">
-      <div className="mb-3">
-        <h4 className="text-sm font-semibold text-[#0b2545]">Recent changes</h4>
-        <p className="text-xs text-gray-500">
+    <section
+      className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+      aria-label="Main currency trends"
+    >
+      <div className="mb-4 text-center">
+        <h2 className="text-2xl font-bold text-gray-700">Currency history</h2>
+        <p className="mt-1 text-sm text-gray-500">
           Main currencies vs BRL over the last {HISTORY_MONTHS} months
         </p>
       </div>
 
       {loading ? (
-        <p className="text-sm text-[#134074]">Loading trends...</p>
+        <p className="text-center text-sm text-[#134074]">Loading trends...</p>
       ) : error ? (
-        <p className="text-sm text-red-600">{error}</p>
+        <p className="text-center text-sm text-red-600">{error}</p>
       ) : series.length === 0 ? (
-        <p className="text-sm text-gray-500">No history available right now.</p>
+        <p className="text-center text-sm text-gray-500">No history available right now.</p>
       ) : (
         <ul className="space-y-2">
           {series.map((item) => {
@@ -178,7 +181,7 @@ export default function CurrencyTrends() {
             return (
               <li
                 key={item.code}
-                className="flex items-center gap-3 rounded-xl bg-white px-3 py-2.5"
+                className="flex items-center gap-3 rounded-xl bg-gray-50 px-3 py-2.5"
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gray-100 text-lg">
                   {flagEmoji(item.code)}

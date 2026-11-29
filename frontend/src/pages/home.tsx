@@ -3,6 +3,7 @@ import { Form, type SimulatorTab } from '../components/forms'
 import Resultado from '../components/resultado'
 import Tabela from '../components/tabela'
 import Header from '../components/header'
+import CurrencyTrends from '../components/currency-trends'
 
 interface CalculoData {
     resultado: number
@@ -58,6 +59,12 @@ export default function Home() {
                             aporteMensal={dadosCalculo.aporteMensal}
                         />
                     </div>
+                </div>
+            )}
+
+            {abaAtiva === 'moedas' && (
+                <div className="max-w-xl mx-auto">
+                    <CurrencyTrends />
                 </div>
             )}
 

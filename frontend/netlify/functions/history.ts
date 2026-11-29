@@ -48,6 +48,8 @@ export default async (req: Request, _context: Context) => {
     const months = Number.isFinite(monthsRaw)
       ? Math.min(MAX_MONTHS, Math.max(1, Math.round(monthsRaw)))
       : DEFAULT_MONTHS
+    const groupRaw = (url.searchParams.get('group') || 'month').toLowerCase()
+    const group = groupRaw === 'week' ? 'week' : 'month'
 
     if (!isValidCurrencyCodeFormat(base)) {
       return json(400, {
@@ -80,12 +82,13 @@ export default async (req: Request, _context: Context) => {
     const sortedQuotes = [...quotes].sort()
     const from = isoDate(monthsAgo(months))
     const to = isoDate(new Date())
-    const cacheKey = `history:${base}:${sortedQuotes.join(',')}:${months}:${from}`
+    const cacheKey = `history:${base}:${sortedQuotes.join(',')}:${months}:${group}:${from}`
     const cached = cache.get<{
       source: string
       cached: boolean
       base: string
       months: number
+      group: string
       from: string
       to: string
       rates: unknown[]
@@ -98,7 +101,7 @@ export default async (req: Request, _context: Context) => {
     const rates = await fetchRates(base, sortedQuotes, {
       from,
       to,
-      group: 'month',
+      group,
     })
 
     const payload = {
@@ -106,6 +109,7 @@ export default async (req: Request, _context: Context) => {
       cached: false,
       base,
       months,
+      group,
       from,
       to,
       rates,
